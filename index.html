@@ -1,0 +1,109 @@
+<!-- Código HTML actualizado para GO FARMA -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GO FARMA - Consultoría Estratégica para Farmacias</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'go-blue': '#1e40af',
+            'go-light-blue': '#3b82f6',
+            'go-gray': '#6b7280',
+            'go-light-gray': '#f3f4f6',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-inter bg-white">
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-go-blue to-go-light-blue text-white py-20 text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-5xl font-bold mb-6">GO FARMA</h1>
+      <p class="text-xl mb-8">Consultoría estratégica para farmacias en México</p>
+      <a href="#diagnostico" class="bg-white text-go-blue px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">🎯 Solicita tu diagnóstico gratuito</a>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold text-go-blue mb-6">Servicios Especializados</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+        <div class="p-6 border rounded-lg hover:shadow-lg">
+          <h3 class="text-xl font-semibold text-go-blue mb-2">🎯 Diagnóstico Gratuito</h3>
+          <p class="text-go-gray">Análisis inicial sin costo para identificar oportunidades de mejora.</p>
+        </div>
+        <div class="p-6 border rounded-lg hover:shadow-lg">
+          <h3 class="text-xl font-semibold text-go-blue mb-2">🧠 Consultoría Personalizada</h3>
+          <p class="text-go-gray">Soluciones adaptadas a las necesidades específicas de tu farmacia.</p>
+        </div>
+        <div class="p-6 border rounded-lg hover:shadow-lg">
+          <h3 class="text-xl font-semibold text-go-blue mb-2">✅ Verificación Normativa</h3>
+          <p class="text-go-gray">Revisión de cumplimiento con regulaciones COFEPRIS y sanitarias.</p>
+        </div>
+        <div class="p-6 border rounded-lg hover:shadow-lg">
+          <h3 class="text-xl font-semibold text-go-blue mb-2">🚀 Mentoría Estratégica</h3>
+          <p class="text-go-gray">Acompañamiento directivo para escalar tu negocio farmacéutico.</p>
+        </div>
+        <div class="p-6 border rounded-lg hover:shadow-lg">
+          <h3 class="text-xl font-semibold text-go-blue mb-2">📚 Capacitaciones al Personal</h3>
+          <p class="text-go-gray">Formación continua para mejorar atención, cumplimiento y ventas.</p>
+        </div>
+        <div class="p-6 border rounded-lg hover:shadow-lg">
+          <h3 class="text-xl font-semibold text-go-blue mb-2">🏪 Análisis de Apertura</h3>
+          <p class="text-go-gray">Estudios de viabilidad y acompañamiento para nuevas farmacias.</p>
+        </div>
+        <div class="p-6 border rounded-lg hover:shadow-lg col-span-full">
+          <h3 class="text-xl font-semibold text-go-blue mb-2">🔄 Consultoría 360°</h3>
+          <p class="text-go-gray">Evaluación integral de procesos, cumplimiento, branding y rentabilidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagnóstico -->
+  <section id="diagnostico" class="py-20 bg-go-light-gray">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold text-go-blue mb-6">Solicita tu Diagnóstico</h2>
+      <p class="text-go-gray mb-8">Completa el formulario y te contactaremos vía WhatsApp para iniciar tu transformación.</p>
+      <form id="diagnostico-form" class="bg-white p-6 rounded-lg shadow space-y-4 text-left">
+        <input type="text" name="nombre" placeholder="Nombre completo" required class="w-full px-4 py-3 border rounded-lg" />
+        <input type="tel" name="telefono" placeholder="Teléfono" required class="w-full px-4 py-3 border rounded-lg" />
+        <input type="email" name="correo" placeholder="Correo electrónico" required class="w-full px-4 py-3 border rounded-lg" />
+        <textarea name="necesidades" rows="4" placeholder="¿Qué necesitas mejorar?" required class="w-full px-4 py-3 border rounded-lg"></textarea>
+        <button type="submit" class="bg-go-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">🚀 Enviar solicitud</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('diagnostico-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+      const msg = `🎯 *SOLICITUD DE DIAGNÓSTICO*
+
+👤 *Nombre:* ${data.nombre}
+📱 *Teléfono:* ${data.telefono}
+📧 *Correo:* ${data.correo}
+💬 *Necesidades:* ${data.necesidades}
+
+Enviado desde el sitio web GO FARMA`;
+      window.open(`https://wa.me/5215512345678?text=${encodeURIComponent(msg)}`, '_blank');
+      alert('¡Gracias! Te redirigiremos a WhatsApp para continuar.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
